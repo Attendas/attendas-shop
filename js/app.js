@@ -9,6 +9,7 @@
   var icon = {
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.4"/><path d="M5 19.5c1.2-3.4 3.8-5.1 7-5.1s5.8 1.7 7 5.1"/></svg>',
     bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 9V6.5a3 3 0 0 1 6 0V9"/></svg>',
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>',
@@ -209,6 +210,10 @@
           '</nav>' +
           '<div class="header-actions">' +
             '<button class="icon-btn" type="button" data-search-open aria-label="Search products">' + icon.search + '</button>' +
+            '<a class="account-link" href="signin.html?next=account.html" data-account-link>' +
+              '<span class="account-link-icon">' + icon.user + '</span>' +
+              '<span class="account-link-label" data-account-label>Sign in</span>' +
+            '</a>' +
             '<a class="bag-link" href="cart.html">' +
               '<span class="bag-link-label">' + icon.bag + '<span>Bag</span></span>' +
               '<span class="bag-count" data-cart-count aria-live="polite">0</span>' +
@@ -250,6 +255,7 @@
               '<a href="about.html#care">Shipping &amp; returns</a>' +
               '<a href="contact.html">Contact</a>' +
               '<a href="contact.html#faq">FAQ</a>' +
+              '<a href="signin.html?next=account.html" data-account-link><span data-account-label>Sign in</span></a>' +
               '<a href="mailto:' + (STORE.email || "hello@attendas.com") + '">' + (STORE.email || "hello@attendas.com") + '</a>' +
             '</div>' +
             '<div>' +
@@ -295,6 +301,10 @@
           '<a href="shop.html?filter=new">New arrivals</a>' +
           '<a href="about.html">About</a>' +
           '<a href="contact.html">Contact</a>' +
+          '<a href="signin.html?next=account.html" data-account-link>' +
+            '<span class="mobile-account-label">Account</span>' +
+            '<span data-account-state>Sign in</span>' +
+          '</a>' +
         '</nav>' +
         '<div class="mobile-nav-foot">' +
           '<a class="btn btn-block" href="cart.html">Open bag <span data-cart-count>0</span></a>' +
@@ -911,6 +921,21 @@
       var email = $("#co-email").value;
       var orderTotal = total();
       var orderNo = "AT-" + String(Date.now()).slice(-6);
+      var orderLines = lines.map(function (l) {
+        return { name: l.product.name, variant: l.variant, qty: l.qty, price: l.product.price, total: l.product.price * l.qty };
+      });
+      var savedOrder = false;
+      if (window.attendasAuth && window.attendasAuth.user) {
+        savedOrder = window.attendasAuth.saveOrder({
+          id: orderNo,
+          date: new Date().toISOString(),
+          total: orderTotal,
+          totalLabel: money(orderTotal),
+          items: orderLines,
+          shipping: shipping,
+          payment: payment
+        });
+      }
       placed = true;
       writeCart([]);
       var head = $("#checkout-page-head");
@@ -919,7 +944,7 @@
         '<div class="success-icon">' + icon.check + '</div>' +
         '<p class="empty-kicker">Order ' + orderNo + '</p>' +
         '<h1 tabindex="-1">That is us done.</h1>' +
-        '<p class="success-lede">A confirmation would go to <strong>' + esc(email) + '</strong> in a live store. This demo did not charge anything.</p>' +
+        '<p class="success-lede">' + (savedOrder ? "Saved to your account. " : "") + 'A confirmation would go to <strong>' + esc(email) + '</strong> in a live store. This demo did not charge anything.</p>' +
         '<dl class="success-lines">' +
           '<div><dt>Total</dt><dd>' + money(orderTotal) + '</dd></div>' +
           '<div><dt>Delivery</dt><dd>' + (shipping === "express" ? "Express, next working day" : "Standard, 2–4 working days") + '</dd></div>' +

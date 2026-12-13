@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Your account — Attendas</title>
+  <meta name="description" content="Your Attendas account details and order history.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="account">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="account-page">
+      <div class="container">
+        <p class="auth-loading" id="account-loading">Loading your account…</p>
+
+        <div id="account-content" hidden>
+          <header class="account-head">
+            <p class="page-kicker">Account</p>
+            <h1 class="account-title">Hi, <span data-account-first>there</span>.</h1>
+            <p class="account-lede"><span data-account-email></span> · Member since <span data-account-since></span></p>
+          </header>
+
+          <div class="account-grid">
+            <section aria-labelledby="orders-title">
+              <div class="account-section-head">
+                <h2 id="orders-title">Orders</h2>
+                <a class="link-btn" href="shop.html">Keep shopping</a>
+              </div>
+              <div id="account-orders"></div>
+            </section>
+
+            <aside class="account-side" aria-label="Account details">
+              <h2>Details</h2>
+              <dl class="account-details">
+                <div>
+                  <dt>Name</dt>
+                  <dd data-account-name></dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd data-account-email></dd>
+                </div>
+                <div>
+                  <dt>Member since</dt>
+                  <dd data-account-since></dd>
+                </div>
+              </dl>
+              <button class="btn btn-block" type="button" data-signout>Sign out</button>
+              <p class="account-note">Orders placed while signed in are kept in this browser for the demo. A live store would save them to your account on the server.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth-config.js"></script>
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

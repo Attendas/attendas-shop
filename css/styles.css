@@ -3569,3 +3569,431 @@ textarea[aria-invalid="true"] {
     transform: none;
   }
 }
+/* ============================================================
+   Accounts & auth
+   ============================================================ */
+.account-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 9px;
+  border-radius: 2px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.18s ease;
+}
+
+.account-link:hover {
+  background: var(--blush);
+}
+
+.account-link-icon {
+  display: inline-grid;
+  place-items: center;
+}
+
+.account-link-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mobile-links a .mobile-account-label {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.mobile-links a [data-account-state] {
+  margin-left: auto;
+}
+
+.auth-page {
+  padding-block: clamp(40px, 6vw, 80px) clamp(64px, 9vw, 120px);
+}
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 460px);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+}
+
+.auth-copy {
+  max-width: 560px;
+}
+
+.auth-title {
+  max-width: 12ch;
+  margin-bottom: 18px;
+  font-family: var(--display);
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 650;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.auth-lede {
+  max-width: 46ch;
+  margin-bottom: 30px;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.6;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 460px;
+}
+
+.auth-message {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--ink);
+  background: var(--blush);
+  color: var(--ink);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.auth-message.is-error {
+  border-color: var(--pink);
+  background: var(--rose);
+}
+
+.auth-message.is-success {
+  border-color: var(--ink);
+  background: var(--sky);
+}
+
+.auth-message a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.auth-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: -2px 0 18px;
+}
+
+.auth-row a,
+.auth-switch a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-switch {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.auth-form .btn[type="submit"] {
+  margin-top: 6px;
+}
+
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-field input {
+  padding-right: 74px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  height: 42px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.password-toggle:hover {
+  border-color: var(--line);
+  background: var(--blush);
+}
+
+.auth-aside {
+  position: sticky;
+  top: 100px;
+  padding: clamp(24px, 3vw, 38px);
+  border: 1px solid var(--ink);
+  background: var(--sky);
+}
+
+.auth-aside-art {
+  position: relative;
+  margin-bottom: 26px;
+  padding: 16px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 8px 8px 0 var(--ink);
+  transform: rotate(-2deg);
+}
+
+.auth-aside-art img {
+  width: 74%;
+  margin: 0 auto;
+}
+
+.auth-sticker {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  padding: 7px 10px;
+  border: 1px solid var(--ink);
+  background: var(--pink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  transform: rotate(3deg);
+}
+
+.auth-aside h2 {
+  margin-bottom: 10px;
+  font-family: var(--display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.auth-aside p {
+  color: rgba(73, 36, 37, 0.8);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.auth-aside-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 20px;
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.auth-aside-list li {
+  position: relative;
+  padding-left: 15px;
+}
+
+.auth-aside-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  background: var(--orange);
+}
+
+.auth-loading {
+  padding: 48px 0;
+  color: var(--muted);
+}
+
+.account-page {
+  padding-block: clamp(36px, 5vw, 64px) clamp(64px, 9vw, 112px);
+}
+
+.account-head {
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+}
+
+.account-title {
+  margin-bottom: 12px;
+  font-family: var(--display);
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 650;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.account-lede {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+  margin-top: 34px;
+}
+
+.account-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.account-section-head h2 {
+  font-family: var(--display);
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.order-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.order-id {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.order-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 7px;
+  background: var(--sky);
+  font-size: 0.68rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.order-meta {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.order-total {
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.order-items {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.account-empty {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding: 30px 0;
+  color: var(--muted);
+}
+
+.account-side {
+  position: sticky;
+  top: 100px;
+  padding: 24px;
+  border: 1px solid var(--ink);
+  background: var(--blush);
+}
+
+.account-side h2 {
+  margin-bottom: 16px;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.account-details {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.account-details dt {
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.account-details dd {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.account-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .account-link {
+    display: none;
+  }
+
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-aside {
+    position: static;
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .account-side {
+    position: static;
+    width: 100%;
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-page {
+    padding-block: 36px 64px;
+  }
+
+  .auth-title,
+  .account-title {
+    font-size: clamp(2.8rem, 13vw, 4rem);
+  }
+
+  .auth-aside {
+    padding: 22px;
+  }
+
+  .auth-aside-art img {
+    width: 60%;
+  }
+
+  .account-head {
+    padding-bottom: 20px;
+  }
+
+  .account-grid {
+    margin-top: 24px;
+  }
+}
