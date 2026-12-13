@@ -3695,6 +3695,10 @@ textarea[aria-invalid="true"] {
   font-size: 0.9rem;
 }
 
+.auth-form .form-hint {
+  margin-top: 12px;
+}
+
 .auth-form .btn[type="submit"] {
   margin-top: 6px;
 }
@@ -3757,7 +3761,7 @@ textarea[aria-invalid="true"] {
   border: 1px solid var(--ink);
   background: var(--pink);
   box-shadow: 3px 3px 0 var(--ink);
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-weight: 700;
   transform: rotate(3deg);
 }
