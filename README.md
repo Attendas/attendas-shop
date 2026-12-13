@@ -1,6 +1,7 @@
 # Attendas
 
-**Live:** https://attendas.github.io/attendas-shop/
+**Live:** https://www.attendas.org/  
+**Mirror:** https://attendas.github.io/attendas-shop/
 
 A small-batch everyday goods storefront: totes, mugs, candles, notebooks, caps, bottles and desk things. Built as a fast, static storefront with no framework and no build step.
 
