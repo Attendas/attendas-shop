@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Product — Attendas</title>
+  <meta name="description" content="Everyday objects made in small batches in Lahore.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="product">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="shop.html">Shop</a>
+        <span class="sep">/</span>
+        <a href="shop.html" id="product-crumb-cat">Category</a>
+        <span class="sep">/</span>
+        <span id="product-crumb-name" aria-current="page">Product</span>
+      </nav>
+    </div>
+
+    <section class="container product-section" id="product-root">
+      <div class="product-layout">
+        <div class="product-gallery">
+          <figure class="product-media" id="product-media">
+            <img id="product-image" src="assets/img/tote.svg" alt="Product" width="900" height="1100">
+          </figure>
+          <div class="gallery-thumbs" id="gallery-thumbs" aria-label="Product views"></div>
+        </div>
+
+        <div class="product-info">
+          <p class="product-code" id="product-code"></p>
+          <h1 class="product-title" id="product-title">Product</h1>
+          <div class="product-price-row">
+            <span class="product-price" id="product-price"></span>
+            <span class="product-compare" id="product-compare"></span>
+          </div>
+          <p class="product-blurb" id="product-blurb"></p>
+
+          <div class="product-options">
+            <p class="option-label" id="product-option-label">Option</p>
+            <div class="option-row" id="product-options" role="group" aria-label="Choose an option"></div>
+            <p class="option-note" id="product-variant-note"></p>
+          </div>
+
+          <div class="buy-row">
+            <div class="qty">
+              <button type="button" data-qty="-1" aria-label="Decrease quantity">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+              </button>
+              <span id="qty-value" aria-live="polite">1</span>
+              <button type="button" data-qty="1" aria-label="Increase quantity">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+            <button class="btn btn-add" id="add-to-cart" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Add to bag</span>
+            </button>
+          </div>
+
+          <p class="product-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v11H3z"/><path d="M14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
+            <span>Ships from Lahore in 2 working days. Free delivery over Rs. 6,000. 30-day returns.</span>
+          </p>
+
+          <div class="accordions">
+            <details class="accordion" open>
+              <summary>Details <span class="acc-icon" aria-hidden="true">+</span></summary>
+              <div class="accordion-body">
+                <ul id="product-details"></ul>
+              </div>
+            </details>
+            <details class="accordion">
+              <summary>Shipping &amp; returns <span class="acc-icon" aria-hidden="true">+</span></summary>
+              <div class="accordion-body">
+                <p>Orders leave our studio within 2 working days. Standard delivery takes 2–4 working days and is free over Rs. 6,000; below that it is Rs. 350. Express is next working day in Lahore for Rs. 650.</p>
+                <p>Returns are open for 30 days. Send it back unused and we will refund you within 5 working days. Email <a href="mailto:hello@attendas.com">hello@attendas.com</a> first and we will sort the rest.</p>
+              </div>
+            </details>
+            <details class="accordion">
+              <summary>Care <span class="acc-icon" aria-hidden="true">+</span></summary>
+              <div class="accordion-body">
+                <p id="product-care"></p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty-state" id="product-missing" hidden>
+        <p class="empty-kicker">Not on the shelf</p>
+        <h2>We can't find that object.</h2>
+        <p>It may have sold out or moved. The rest of the shelf is still here.</p>
+        <a class="btn" href="shop.html">Shop all objects</a>
+      </div>
+    </section>
+
+    <section class="section related" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="related-title">More from the shelf</h2>
+          <a class="link-arrow" href="shop.html">All objects
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="related-grid" id="related-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

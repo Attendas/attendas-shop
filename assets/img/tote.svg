@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-label="Natural canvas tote bag with cyan stripe">
+  <g stroke="#492425" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M283 352h364l34 480c3 40-25 70-65 70H314c-40 0-68-30-65-70z" fill="#492425" opacity=".09" stroke="none" transform="translate(16 22)"/>
+    <path d="M312 336v-46c0-92 62-156 138-156s138 64 138 156v46" fill="none" stroke-width="17"/>
+    <path d="M358 336v-40c0-72 41-122 92-122s92 50 92 122v40" fill="none" opacity=".35" stroke-width="10"/>
+    <path d="M283 352h364l34 480c3 40-25 70-65 70H314c-40 0-68-30-65-70z" fill="#FFF7EF"/>
+    <path d="M283 406h364"/>
+    <path d="M292 722h352l8 96H283z" fill="#58DCFF" stroke="none"/>
+    <path d="M290 722h356M288 818h360"/>
+    <rect x="405" y="480" width="108" height="88" fill="#F64974" rx="2"/>
+    <path d="M427 510h64M427 536h40" stroke="#FFF7EF" stroke-width="7"/>
+    <path d="M320 866h278" stroke-dasharray="3 15" stroke-width="6" opacity=".5"/>
+  </g>
+</svg>

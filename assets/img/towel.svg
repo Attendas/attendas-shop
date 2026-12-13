@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-label="Folded cotton tea towels with orange stripes">
+  <g stroke="#492425" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="450" cy="806" rx="240" ry="30" fill="#492425" opacity=".08" stroke="none"/>
+    <rect x="214" y="642" width="472" height="130" rx="16" fill="#FFF7EF"/>
+    <path d="M214 676h472M214 738h472" stroke="#FF7B42" stroke-width="18"/>
+    <path d="M686 650h26M686 674h26M686 698h26M686 722h26M686 746h26" stroke-width="6" opacity=".5"/>
+    <rect x="240" y="542" width="446" height="120" rx="14" fill="#FF7B42"/>
+    <path d="M240 570h446M240 634h446" stroke="#FFF7EF" stroke-width="14" opacity=".85"/>
+    <rect x="268" y="450" width="414" height="112" rx="12" fill="#FFF7EF"/>
+    <path d="M268 484h414M268 528h414" stroke="#F64974" stroke-width="16"/>
+    <path d="M682 458h24M682 480h24M682 502h24M682 524h24M682 546h24" stroke-width="6" opacity=".5"/>
+    <path d="M330 450c0-24 20-44 44-44h198c24 0 44 20 44 44" fill="none" stroke-width="7" opacity=".4"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-label="Maroon five-panel cap with a sky blue brim">
+  <g stroke="#492425" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="460" cy="760" rx="230" ry="34" fill="#492425" opacity=".08" stroke="none"/>
+    <path d="M252 594c0-196 92-306 198-306s198 110 198 306z" fill="#492425"/>
+    <path d="M450 288v306M314 594c16-158 64-256 136-296M586 594c-16-158-64-256-136-296" fill="none" stroke="#FFF7EF" stroke-width="6" opacity=".45" stroke-dasharray="2 16"/>
+    <circle cx="450" cy="286" r="18" fill="#F64974"/>
+    <path d="M224 594c0 74 100 126 226 126s226-52 226-126c-46 38-132 60-226 60s-180-22-226-60z" fill="#58DCFF"/>
+    <path d="M262 594c52 26 116 40 188 40s136-14 188-40" fill="none" stroke-width="6" opacity=".4"/>
+    <circle cx="338" cy="520" r="7" fill="#FFF7EF" stroke="none" opacity=".7"/>
+    <circle cx="450" cy="470" r="7" fill="#FFF7EF" stroke="none" opacity=".7"/>
+    <circle cx="562" cy="520" r="7" fill="#FFF7EF" stroke="none" opacity=".7"/>
+  </g>
+</svg>

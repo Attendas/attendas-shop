@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-label="Pink desk tray holding a pen, pencil and notes">
+  <g stroke="#492425" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="460" cy="812" rx="250" ry="32" fill="#492425" opacity=".09" stroke="none"/>
+    <rect x="216" y="530" width="466" height="224" rx="26" fill="#FF7B42" transform="translate(14 18)"/>
+    <rect x="230" y="506" width="170" height="150" rx="4" fill="#58DCFF" transform="rotate(-12 315 581)"/>
+    <path d="M270 552l44 22M262 578l44 22" stroke-width="7" opacity=".6"/>
+    <rect x="420" y="470" width="46" height="220" rx="23" fill="#492425" transform="rotate(32 443 580)"/>
+    <path d="M420 690l23 40 23-40z" fill="#FFF7EF" transform="rotate(32 443 580)"/>
+    <rect x="520" y="500" width="40" height="210" rx="8" fill="#F64974" transform="rotate(-28 540 605)"/>
+    <path d="M520 710l20 44 20-44z" fill="#FFF7EF" transform="rotate(-28 540 605)"/>
+    <rect x="210" y="560" width="460" height="210" rx="24" fill="#F64974"/>
+    <rect x="240" y="590" width="400" height="150" rx="12" fill="none" stroke="#492425" opacity=".35"/>
+    <path d="M260 742c120 20 260 20 380 0" fill="none" opacity=".3" stroke-width="6"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-label="Amber soy candle in a glass jar">
+  <g stroke="#492425" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="450" cy="846" rx="190" ry="32" fill="#492425" opacity=".09" stroke="none"/>
+    <path d="M450 338c34 46 50 76 50 106 0 36-22 58-50 58s-50-22-50-58c0-30 16-60 50-106z" fill="#FF7B42"/>
+    <path d="M450 400c14 22 22 38 22 54 0 18-10 30-22 30s-22-12-22-30c0-16 8-32 22-54z" fill="#F64974" stroke="none"/>
+    <path d="M450 504v-12" stroke-width="9"/>
+    <rect x="322" y="512" width="256" height="326" rx="26" fill="#FF7B42"/>
+    <path d="M348 544c-12 70-12 190 0 262" fill="none" stroke="#FFF7EF" stroke-width="14" opacity=".45"/>
+    <ellipse cx="450" cy="512" rx="128" ry="28" fill="#FFF7EF"/>
+    <rect x="364" y="600" width="172" height="150" fill="#FFF7EF" rx="2"/>
+    <path d="M392 638h116M392 670h84M392 702h100" stroke-width="7"/>
+    <circle cx="450" cy="724" r="7" fill="#F64974" stroke="none"/>
+    <path d="M450 508c26 0 52 8 70 20" fill="none" opacity=".3" stroke-width="6"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-label="Pink stoneware mug with a cyan band">
+  <g stroke="#492425" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="455" cy="810" rx="200" ry="34" fill="#492425" opacity=".08" stroke="none"/>
+    <path d="M312 420h290l-24 356c-2 34-30 60-64 60H400c-34 0-62-26-64-60z" fill="#F64974"/>
+    <path d="M602 492c88 0 126 48 126 110s-38 110-126 110" fill="none" stroke-width="26"/>
+    <path d="M320 660h276l-5 62H324z" fill="#58DCFF" stroke="none"/>
+    <path d="M318 660h280M317 722h280"/>
+    <ellipse cx="458" cy="420" rx="146" ry="36" fill="#FFF7EF"/>
+    <ellipse cx="458" cy="430" rx="112" ry="22" fill="#492425" opacity=".16" stroke="none"/>
+    <path d="M386 318c-20-32 20-52 0-86M470 318c-20-32 20-52 0-86" fill="none" stroke-width="9" opacity=".7"/>
+    <path d="M352 792c62 18 148 18 210 0" fill="none" opacity=".35" stroke-width="6"/>
+  </g>
+</svg>

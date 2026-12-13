@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-label="Sky blue linen notebook with a pink elastic band">
+  <g stroke="#492425" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-4 450 550)">
+    <rect x="306" y="270" width="336" height="560" rx="10" fill="#F64974" transform="rotate(5 474 550)"/>
+    <rect x="294" y="246" width="336" height="560" rx="10" fill="#FFF7EF"/>
+    <rect x="278" y="234" width="336" height="560" rx="10" fill="#58DCFF"/>
+    <path d="M278 234h34v560h-34z" fill="#492425"/>
+    <path d="M322 234v560" opacity=".25"/>
+    <rect x="548" y="222" width="18" height="584" rx="9" fill="#F64974"/>
+    <rect x="344" y="430" width="188" height="118" fill="#FFF7EF" rx="2"/>
+    <path d="M370 466h120M370 496h86" stroke-width="7"/>
+    <circle cx="492" cy="516" r="8" fill="#FF7B42" stroke="none"/>
+    <path d="M330 720h210" stroke-dasharray="3 14" opacity=".45" stroke-width="6"/>
+  </g>
+</svg>

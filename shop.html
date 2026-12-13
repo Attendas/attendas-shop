@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Shop — Attendas</title>
+  <meta name="description" content="Eight everyday objects made in small batches: totes, mugs, candles, notebooks, caps, bottles and desk things.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="shop">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="page-kicker">No filler, no seasonal churn</p>
+        <h1 class="page-title">Everything we make.</h1>
+        <p class="page-lede">8 objects for carrying, drinking, working and living with. Made in small runs, priced without theatre, and built to be used.</p>
+      </div>
+    </section>
+
+    <section class="shop-section" aria-label="Products">
+      <div class="container">
+        <div class="shop-toolbar">
+          <div class="filter-row" id="shop-filters" role="group" aria-label="Filter by category">
+            <button class="filter-chip" type="button" data-filter="All" aria-pressed="true">All</button>
+            <button class="filter-chip" type="button" data-filter="New" aria-pressed="false">New arrivals</button>
+            <button class="filter-chip" type="button" data-filter="Carry" aria-pressed="false">Carry</button>
+            <button class="filter-chip" type="button" data-filter="Drink" aria-pressed="false">Drink</button>
+            <button class="filter-chip" type="button" data-filter="Desk" aria-pressed="false">Desk</button>
+            <button class="filter-chip" type="button" data-filter="Home" aria-pressed="false">Home</button>
+          </div>
+          <div class="shop-controls">
+            <label class="search-field">
+              <span class="sr-only">Search products</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></svg>
+              <input type="search" id="shop-search" placeholder="Search objects" autocomplete="off">
+            </label>
+            <label class="select-field">
+              <span class="sr-only">Sort products</span>
+              <select id="shop-sort">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price, low to high</option>
+                <option value="price-desc">Price, high to low</option>
+                <option value="name">Name, A to Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="shop-count" id="shop-count" aria-live="polite"></p>
+        <div class="shop-grid" id="shop-grid"></div>
+
+        <div class="empty-state" id="shop-empty" hidden>
+          <p class="empty-kicker">Nothing matches</p>
+          <h2>No objects found.</h2>
+          <p>Try a different word, or clear the filters and start again.</p>
+          <button class="btn" type="button" data-clear-filters>Clear filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
