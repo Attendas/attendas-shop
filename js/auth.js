@@ -113,9 +113,11 @@
     if (busy) {
       if (!button.dataset.idle) button.dataset.idle = button.innerHTML;
       button.disabled = true;
+      button.setAttribute("aria-busy", "true");
       button.textContent = label;
     } else {
       button.disabled = false;
+      button.removeAttribute("aria-busy");
       if (button.dataset.idle) button.innerHTML = button.dataset.idle;
     }
   }
@@ -272,7 +274,7 @@
         }
         setMessage(
           form,
-          'Account created. Check <strong>' + esc(email.value.trim()) + '</strong> for the confirmation link, then <a href="signin.html">sign in</a>.',
+          'Account created. Check <strong>' + esc(email.value.trim()) + '</strong> for the confirmation link. It will open your account.',
           "success"
         );
         form.reset();
@@ -398,6 +400,20 @@
     bindSignUp();
     bindForgot();
     bindReset();
+
+    document.addEventListener("input", function (event) {
+      var input = event.target;
+      if (!input.matches("input")) return;
+      input.removeAttribute("aria-invalid");
+      var form = input.closest("form");
+      if (!form) return;
+      var message = form.querySelector("[data-auth-message]");
+      if (message && message.classList.contains("is-error")) {
+        message.hidden = true;
+        message.innerHTML = "";
+        message.removeAttribute("role");
+      }
+    });
 
     client.auth.onAuthStateChange(function (event, session) {
       setUser(session ? session.user : null);

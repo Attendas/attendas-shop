@@ -14,19 +14,25 @@ A small-batch everyday goods storefront: totes, mugs, candles, notebooks, caps, 
 - `checkout.html` — address, delivery, payment (demo), validation, order success
 - `about.html` — story, values, shipping and returns
 - `contact.html` — form and FAQ
+- `signin.html` / `signup.html` — Supabase email/password auth
+- `forgot-password.html` / `reset-password.html` — reset flow
+- `account.html` — profile, order history, sign out
 
-## Run locally
+## Accounts
 
-```bash
-cd attendas
-python -m http.server 8080
-```
+Auth runs on **Supabase Auth**. The browser only holds the public publishable key in `js/auth-config.js`; the database password and service-role key are never in the site.
 
-Open `http://127.0.0.1:8080`.
+- Email confirmation is enabled.
+- Signed-in checkouts are saved to the account’s local order history.
+- Auth pages use the same design tokens and responsive layout as the store.
+
+## Deploy
+
+The repo is connected to Vercel. Pushing to `main` deploys to **https://www.attendas.org/**. GitHub Pages remains available as a mirror.
 
 ## Stack
 
-Plain HTML, CSS and JavaScript. No dependencies. Cart state is stored in `localStorage` under `attendas_cart_v1`.
+Plain HTML, CSS and JavaScript with no build step. Supabase JS is vendored in `js/vendor/supabase.js`. Cart state is stored in `localStorage` under `attendas_cart_v1`.
 
 ## Design system
 
@@ -45,7 +51,8 @@ Display type: **Bricolage Grotesque**. Body type: **Schibsted Grotesk**. Product
 
 - Checkout is a front-end demo. It validates and shows an order confirmation, but takes no payment. Connect a gateway such as Safepay or Stripe before selling.
 - Products, prices, reviews and the `hello@attendas.com` address are placeholders.
-- Cart and newsletter state stay in the browser; no backend is included.
+- Order history is stored in this browser, keyed by Supabase user id. A live store would persist orders server-side.
+- Cart and newsletter state stay in the browser.
 
 ## Structure
 
@@ -58,9 +65,17 @@ attendas/
 ├── checkout.html
 ├── about.html
 ├── contact.html
+├── signin.html
+├── signup.html
+├── account.html
+├── forgot-password.html
+├── reset-password.html
 ├── css/styles.css
 ├── js/products.js
 ├── js/app.js
+├── js/auth-config.js
+├── js/auth.js
+├── js/vendor/supabase.js
 └── assets/
     ├── favicon.svg
     └── img/*.svg

@@ -437,7 +437,7 @@ ol {
   border-radius: 50%;
   background: var(--ink);
   color: var(--cream);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -2497,7 +2497,7 @@ textarea[aria-invalid="true"] {
   border-radius: 50%;
   background: var(--ink);
   color: var(--cream);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-style: normal;
 }
 
@@ -3875,7 +3875,7 @@ textarea[aria-invalid="true"] {
   margin-left: 8px;
   padding: 2px 7px;
   background: var(--sky);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   vertical-align: middle;
 }
