@@ -1,4 +1,4 @@
-window.PRODUCTS = [
+window.PRODUCTS_FALLBACK = [
   {
     slug: "canvas-tote",
     code: "AT-01",
@@ -144,6 +144,8 @@ window.PRODUCTS = [
     variants: { label: "Colour", options: ["Stripe", "Plain"] }
   }
 ];
+
+window.PRODUCTS = window.PRODUCTS_FALLBACK.slice();
 
 window.STORE = {
   name: "Attendas",

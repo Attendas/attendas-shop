@@ -401,6 +401,11 @@
     bindForgot();
     bindReset();
 
+    document.addEventListener("chrome:ready", function () {
+      updateAccountUI();
+      prefillCheckout();
+    });
+
     document.addEventListener("input", function (event) {
       var input = event.target;
       if (!input.matches("input")) return;

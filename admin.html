@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — Attendas</title>
+  <meta name="description" content="Attendas store admin.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="admin" class="admin-body">
+  <a class="skip-link" href="#admin-main">Skip to admin content</a>
+
+  <div class="admin-shell" id="admin-shell">
+    <aside class="admin-side">
+      <div class="admin-side-top">
+        <a class="admin-brand" href="index.html">Attendas<span>.</span></a>
+        <p class="admin-side-tag">Store admin</p>
+        <nav class="admin-nav" aria-label="Admin sections">
+          <button class="admin-nav-btn is-active" type="button" data-admin-tab="overview">
+            <span>Overview</span>
+          </button>
+          <button class="admin-nav-btn" type="button" data-admin-tab="products">
+            <span>Products</span>
+            <span class="admin-nav-count" data-product-count>0</span>
+          </button>
+          <button class="admin-nav-btn" type="button" data-admin-tab="orders">
+            <span>Orders</span>
+            <span class="admin-nav-count" data-order-count>0</span>
+          </button>
+        </nav>
+      </div>
+      <div class="admin-side-foot">
+        <a class="admin-side-link" href="index.html">View store</a>
+        <button class="admin-side-link" type="button" data-admin-signout>Sign out</button>
+      </div>
+    </aside>
+
+    <main class="admin-main" id="admin-main">
+      <div class="admin-login" id="admin-login">
+        <div class="admin-login-card">
+          <p class="page-kicker">Store admin</p>
+          <h1 class="admin-login-title">Sign in to manage the shop.</h1>
+          <p class="admin-login-lede">Products, stock, orders and sales — all in one place.</p>
+          <form class="auth-form admin-login-form" id="admin-login-form" novalidate>
+            <div class="auth-message" data-admin-message hidden tabindex="-1" aria-live="polite"></div>
+            <div class="field">
+              <label for="admin-email">Email</label>
+              <input id="admin-email" name="email" type="email" autocomplete="username" spellcheck="false" placeholder="you@attendas.org" required>
+            </div>
+            <div class="field">
+              <label for="admin-password">Password</label>
+              <div class="password-field">
+                <input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+                <button class="password-toggle" type="button" data-admin-toggle="admin-password" aria-label="Show password" aria-pressed="false">Show</button>
+              </div>
+            </div>
+            <button class="btn btn-block" type="submit">Sign in to admin</button>
+          </form>
+          <p class="admin-login-note">Customer account? <a href="signin.html">Sign in here</a></p>
+        </div>
+      </div>
+
+      <div class="admin-gate" id="admin-denied" hidden>
+        <p class="page-kicker">Admin only</p>
+        <h1 class="admin-login-title">This account isn’t an admin.</h1>
+        <p class="admin-login-lede">You’re signed in as <strong data-denied-email></strong>. Sign out and use the admin account.</p>
+        <button class="btn" type="button" data-admin-signout>Sign out</button>
+      </div>
+
+      <div id="admin-app" hidden>
+        <header class="admin-top">
+          <div>
+            <p class="admin-kicker">Attendas admin</p>
+            <h1 class="admin-title" id="admin-title">Overview</h1>
+          </div>
+          <div class="admin-user"><span class="admin-user-dot" aria-hidden="true"></span><span data-admin-email></span></div>
+        </header>
+
+        <p class="admin-loading" id="admin-loading" hidden>Loading store data…</p>
+
+        <section class="admin-panel" data-admin-panel="overview">
+          <div class="admin-metrics">
+            <article class="metric">
+              <span class="metric-mark metric-mark-sky" aria-hidden="true"></span>
+              <p class="metric-label">Revenue</p>
+              <p class="metric-value" id="metric-revenue">Rs. 0</p>
+              <p class="metric-note" id="metric-revenue-note">Excludes cancelled orders</p>
+            </article>
+            <article class="metric">
+              <span class="metric-mark metric-mark-pink" aria-hidden="true"></span>
+              <p class="metric-label">Orders</p>
+              <p class="metric-value" id="metric-orders">0</p>
+              <p class="metric-note" id="metric-orders-note">All time</p>
+            </article>
+            <article class="metric">
+              <span class="metric-mark metric-mark-blue" aria-hidden="true"></span>
+              <p class="metric-label">Products</p>
+              <p class="metric-value" id="metric-products">0</p>
+              <p class="metric-note" id="metric-products-note">Active on the shelf</p>
+            </article>
+            <article class="metric">
+              <span class="metric-mark metric-mark-orange" aria-hidden="true"></span>
+              <p class="metric-label">Low stock</p>
+              <p class="metric-value" id="metric-lowstock">0</p>
+              <p class="metric-note">Active products at 5 or fewer</p>
+            </article>
+          </div>
+
+          <div class="admin-overview-grid">
+            <section class="admin-card" aria-labelledby="sales-chart-title">
+              <div class="admin-card-head">
+                <div>
+                  <h2 id="sales-chart-title">Sales, last 7 days</h2>
+                  <p class="admin-card-sub">Paid and cash orders, cancelled excluded</p>
+                </div>
+              </div>
+              <div class="sales-chart" id="sales-chart" role="img" aria-label="Sales over the last seven days"></div>
+            </section>
+
+            <section class="admin-card" aria-labelledby="low-stock-title">
+              <div class="admin-card-head">
+                <h2 id="low-stock-title">Low stock</h2>
+              </div>
+              <div id="low-stock"></div>
+            </section>
+          </div>
+
+          <section class="admin-card" aria-labelledby="recent-orders-title">
+            <div class="admin-card-head">
+              <h2 id="recent-orders-title">Recent orders</h2>
+              <button class="link-btn" type="button" data-admin-goto="orders">All orders</button>
+            </div>
+            <div id="recent-orders"></div>
+          </section>
+        </section>
+
+        <section class="admin-panel" data-admin-panel="products" hidden>
+          <div class="admin-panel-head">
+            <div>
+              <h2 class="admin-section-title">Products</h2>
+              <p class="admin-section-lede">Add, edit, price and restock the shelf.</p>
+            </div>
+            <button class="btn" type="button" data-product-new>Add product</button>
+          </div>
+          <div class="admin-toolbar">
+            <label class="search-field admin-search">
+              <span class="sr-only">Search products</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></svg>
+              <input type="search" id="admin-product-search" placeholder="Search products" autocomplete="off">
+            </label>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Stock</th>
+                  <th scope="col">Status</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-body"></tbody>
+            </table>
+          </div>
+          <p class="admin-empty" id="admin-products-empty" hidden>No products match that search.</p>
+        </section>
+
+        <section class="admin-panel" data-admin-panel="orders" hidden>
+          <div class="admin-panel-head">
+            <div>
+              <h2 class="admin-section-title">Orders</h2>
+              <p class="admin-section-lede">Every checkout from the store, newest first.</p>
+            </div>
+          </div>
+          <div class="admin-toolbar">
+            <div class="filter-row" id="admin-order-filters" role="group" aria-label="Filter orders by status">
+              <button class="filter-chip" type="button" data-order-filter="all" aria-pressed="true">All</button>
+              <button class="filter-chip" type="button" data-order-filter="new" aria-pressed="false">New</button>
+              <button class="filter-chip" type="button" data-order-filter="packed" aria-pressed="false">Packed</button>
+              <button class="filter-chip" type="button" data-order-filter="shipped" aria-pressed="false">Shipped</button>
+              <button class="filter-chip" type="button" data-order-filter="delivered" aria-pressed="false">Delivered</button>
+              <button class="filter-chip" type="button" data-order-filter="cancelled" aria-pressed="false">Cancelled</button>
+            </div>
+            <label class="search-field admin-search">
+              <span class="sr-only">Search orders</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></svg>
+              <input type="search" id="admin-order-search" placeholder="Order, name or email" autocomplete="off">
+            </label>
+          </div>
+          <div id="admin-orders-list"></div>
+          <p class="admin-empty" id="admin-orders-empty" hidden>No orders match this view.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="admin-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+    <form id="product-form" novalidate>
+      <header class="admin-dialog-head">
+        <div>
+          <p class="admin-kicker">Product</p>
+          <h2 id="product-dialog-title">Add product</h2>
+        </div>
+        <button class="icon-btn" type="button" data-dialog-close aria-label="Close product editor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div class="admin-dialog-body">
+        <div class="auth-message" id="product-form-message" hidden tabindex="-1" role="alert"></div>
+        <div class="admin-form-grid">
+          <div class="field">
+            <label for="pf-name">Name</label>
+            <input id="pf-name" name="name" type="text" required>
+          </div>
+          <div class="field">
+            <label for="pf-slug">Slug</label>
+            <input id="pf-slug" name="slug" type="text" placeholder="canvas-tote" required>
+          </div>
+          <div class="field">
+            <label for="pf-category">Category</label>
+            <select id="pf-category" name="category">
+              <option>Carry</option>
+              <option>Drink</option>
+              <option>Desk</option>
+              <option>Home</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pf-code">Code</label>
+            <input id="pf-code" name="code" type="text" placeholder="AT-09">
+          </div>
+          <div class="field">
+            <label for="pf-price">Price (PKR)</label>
+            <input id="pf-price" name="price" type="number" min="0" step="1" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="pf-compare">Compare-at price <span class="optional">(optional)</span></label>
+            <input id="pf-compare" name="compare" type="number" min="0" step="1" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="pf-stock">Stock</label>
+            <input id="pf-stock" name="stock" type="number" min="0" step="1" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="pf-sort">Sort order</label>
+            <input id="pf-sort" name="sort" type="number" step="1" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="pf-tag">Tag</label>
+            <select id="pf-tag" name="tag">
+              <option value="">None</option>
+              <option value="Bestseller">Bestseller</option>
+              <option value="New">New</option>
+              <option value="Sale">Sale</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pf-tile">Tile colour</label>
+            <select id="pf-tile" name="tile">
+              <option value="#58DCFF">Sky</option>
+              <option value="#FFF0EB">Blush</option>
+              <option value="#FDE7EC">Rose</option>
+              <option value="#F64974">Pink</option>
+              <option value="#FF7B42">Orange</option>
+              <option value="#FFFFFF">White</option>
+            </select>
+          </div>
+          <div class="span-2">
+            <div class="admin-image-field">
+              <div class="admin-image-preview" id="pf-image-preview">
+                <img id="pf-image-preview-img" alt="" width="900" height="1100" hidden>
+                <span id="pf-image-preview-empty">No image</span>
+              </div>
+              <div>
+                <div class="field">
+                  <label for="pf-image">Image URL</label>
+                  <input id="pf-image" name="image" type="text" placeholder="assets/img/tote.svg or https://…">
+                </div>
+                <div class="field">
+                  <label for="pf-file">Or upload an image <span class="optional">(PNG, JPG, WebP, SVG · max 5 MB)</span></label>
+                  <input id="pf-file" name="file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="field span-2">
+            <label for="pf-blurb">Short blurb</label>
+            <input id="pf-blurb" name="blurb" type="text" placeholder="One line shown on the product page.">
+          </div>
+          <div class="field span-2">
+            <label for="pf-description">Description</label>
+            <textarea id="pf-description" name="description" rows="3"></textarea>
+          </div>
+          <div class="field span-2">
+            <label for="pf-details">Details <span class="optional">(one per line)</span></label>
+            <textarea id="pf-details" name="details" rows="4"></textarea>
+          </div>
+          <div class="field span-2">
+            <label for="pf-care">Care</label>
+            <textarea id="pf-care" name="care" rows="2"></textarea>
+          </div>
+          <div class="field">
+            <label for="pf-variant-label">Option label</label>
+            <input id="pf-variant-label" name="variantLabel" type="text" placeholder="Colour">
+          </div>
+          <div class="field">
+            <label for="pf-variant-options">Options <span class="optional">(comma separated)</span></label>
+            <input id="pf-variant-options" name="variantOptions" type="text" placeholder="Natural, Ink">
+          </div>
+          <label class="admin-check span-2" for="pf-active">
+            <input id="pf-active" name="active" type="checkbox" checked>
+            <span>Visible on the storefront</span>
+          </label>
+        </div>
+      </div>
+      <footer class="admin-dialog-foot">
+        <button class="btn btn-white" type="button" data-dialog-close>Cancel</button>
+        <button class="btn" type="submit" id="product-save">Save product</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="admin-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+    <div class="admin-dialog-inner">
+      <header class="admin-dialog-head">
+        <div>
+          <p class="admin-kicker">Order</p>
+          <h2 id="order-dialog-title">Order</h2>
+        </div>
+        <button class="icon-btn" type="button" data-dialog-close aria-label="Close order">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div class="admin-dialog-body" id="order-dialog-body"></div>
+      <footer class="admin-dialog-foot">
+        <button class="btn btn-white" type="button" data-dialog-close>Close</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/auth-config.js"></script>
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

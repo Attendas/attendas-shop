@@ -325,6 +325,7 @@
     while (holder.firstChild) document.body.appendChild(holder.firstChild);
 
     setActiveNav();
+    document.dispatchEvent(new CustomEvent("chrome:ready"));
   }
 
   function setActiveNav() {
@@ -799,6 +800,7 @@
     var shipping = "standard";
     var payment = "cod";
     var placed = false;
+    var submitting = false;
 
     function shipCost() {
       if (shipping === "express") return STORE.expressShipping;
@@ -853,6 +855,7 @@
           '</div>' +
           '<p class="demo-note">This is a demo checkout. No payment is taken and no order is sent.</p>' +
         '</section>' +
+        '<p class="checkout-error" id="checkout-error" role="alert" hidden></p>' +
         '<button class="btn btn-block btn-pay" type="submit" id="place-order">Place order — ' + money(total()) + '</button>' +
       '</form>' +
       '<aside class="summary checkout-summary" aria-label="Order summary">' +
@@ -917,44 +920,91 @@
       }
 
       if (bad) { bad.focus(); return; }
+      if (submitting || placed) return;
 
-      var email = $("#co-email").value;
-      var orderTotal = total();
-      var orderNo = "AT-" + String(Date.now()).slice(-6);
-      var orderLines = lines.map(function (l) {
-        return { name: l.product.name, variant: l.variant, qty: l.qty, price: l.product.price, total: l.product.price * l.qty };
-      });
-      var savedOrder = false;
-      if (window.attendasAuth && window.attendasAuth.user) {
-        savedOrder = window.attendasAuth.saveOrder({
-          id: orderNo,
-          date: new Date().toISOString(),
-          total: orderTotal,
-          totalLabel: money(orderTotal),
-          items: orderLines,
-          shipping: shipping,
-          payment: payment
-        });
+      var email = $("#co-email").value.trim();
+      var errorEl = $("#checkout-error");
+      var payBtn = $("#place-order");
+      var idleLabel = payBtn.textContent;
+      var client = window.attendasAuth && window.attendasAuth.client;
+      if (errorEl) { errorEl.hidden = true; errorEl.textContent = ""; }
+      if (!client) {
+        if (errorEl) { errorEl.textContent = "Checkout is unavailable right now. Refresh the page and try again."; errorEl.hidden = false; errorEl.focus(); }
+        return;
       }
-      placed = true;
-      writeCart([]);
-      var head = $("#checkout-page-head");
-      if (head) head.hidden = true;
-      root.innerHTML = '<div class="order-success">' +
-        '<div class="success-icon">' + icon.check + '</div>' +
-        '<p class="empty-kicker">Order ' + orderNo + '</p>' +
-        '<h1 tabindex="-1">That is us done.</h1>' +
-        '<p class="success-lede">' + (savedOrder ? "Saved to your account. " : "") + 'A confirmation would go to <strong>' + esc(email) + '</strong> in a live store. This demo did not charge anything.</p>' +
-        '<dl class="success-lines">' +
-          '<div><dt>Total</dt><dd>' + money(orderTotal) + '</dd></div>' +
-          '<div><dt>Delivery</dt><dd>' + (shipping === "express" ? "Express, next working day" : "Standard, 2–4 working days") + '</dd></div>' +
-          '<div><dt>Payment</dt><dd>' + (payment === "card" ? "Card (demo)" : "Cash on delivery") + '</dd></div>' +
-        '</dl>' +
-        '<div class="success-actions"><a class="btn" href="shop.html">Back to the shelf ' + icon.arrow + '</a><a class="link-btn" href="index.html">Home</a></div>' +
-      '</div>';
-      var successHeading = root.querySelector('.order-success h1');
-      if (successHeading) successHeading.focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      var itemsPayload = lines.map(function (l) {
+        return { slug: l.slug, variant: l.variant, qty: l.qty };
+      });
+      var apartment = $("#co-apartment") ? $("#co-apartment").value.trim() : "";
+      var customerName = ($("#co-first").value.trim() + " " + $("#co-last").value.trim()).trim();
+      var address = $("#co-address").value.trim() + (apartment ? ", " + apartment : "");
+
+      submitting = true;
+      payBtn.disabled = true;
+      payBtn.textContent = "Placing order…";
+
+      client.rpc("place_order", {
+        p_email: email,
+        p_customer_name: customerName,
+        p_phone: $("#co-phone").value.trim(),
+        p_address: address,
+        p_city: $("#co-city").value.trim(),
+        p_postal: $("#co-postal").value.trim(),
+        p_shipping_method: shipping,
+        p_payment_method: payment,
+        p_items: itemsPayload
+      }).then(function (res) {
+        if (res.error) throw res.error;
+        var data = res.data || {};
+        var orderNo = data.order_no || ("AT-" + String(Date.now()).slice(-8));
+        var orderTotal = typeof data.total === "number" ? data.total : total();
+        var orderLines = lines.map(function (l) {
+          return { name: l.product.name, variant: l.variant, qty: l.qty, price: l.product.price, total: l.product.price * l.qty };
+        });
+        var savedOrder = false;
+        if (window.attendasAuth && window.attendasAuth.user) {
+          savedOrder = window.attendasAuth.saveOrder({
+            id: orderNo,
+            date: new Date().toISOString(),
+            total: orderTotal,
+            totalLabel: money(orderTotal),
+            items: orderLines,
+            shipping: shipping,
+            payment: payment,
+            serverId: data.order_id || null
+          });
+        }
+        placed = true;
+        submitting = false;
+        writeCart([]);
+        var head = $("#checkout-page-head");
+        if (head) head.hidden = true;
+        root.innerHTML = '<div class="order-success">' +
+          '<div class="success-icon">' + icon.check + '</div>' +
+          '<p class="empty-kicker">Order ' + esc(orderNo) + '</p>' +
+          '<h1 tabindex="-1">That is us done.</h1>' +
+          '<p class="success-lede">' + (savedOrder ? "Saved to your account. " : "") + 'Order confirmed for <strong>' + esc(email) + '</strong>. This demo did not charge anything.</p>' +
+          '<dl class="success-lines">' +
+            '<div><dt>Total</dt><dd>' + money(orderTotal) + '</dd></div>' +
+            '<div><dt>Delivery</dt><dd>' + (shipping === "express" ? "Express, next working day" : "Standard, 2–4 working days") + '</dd></div>' +
+            '<div><dt>Payment</dt><dd>' + (payment === "card" ? "Card (demo)" : "Cash on delivery") + '</dd></div>' +
+          '</dl>' +
+          '<div class="success-actions"><a class="btn" href="shop.html">Back to the shelf ' + icon.arrow + '</a><a class="link-btn" href="index.html">Home</a></div>' +
+        '</div>';
+        var successHeading = root.querySelector('.order-success h1');
+        if (successHeading) successHeading.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }).catch(function (err) {
+        submitting = false;
+        payBtn.disabled = false;
+        payBtn.textContent = idleLabel;
+        if (errorEl) {
+          errorEl.textContent = (err && err.message) ? err.message : "We couldn't place the order. Try again.";
+          errorEl.hidden = false;
+          errorEl.focus();
+        }
+      });
     });
 
     document.addEventListener("cart:change", function () { if (!placed) { /* summary is static during checkout */ } });
@@ -1062,6 +1112,15 @@
     syncCart();
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+  function start() {
+    var ready = window.catalogReady;
+    if (ready && typeof ready.then === "function") {
+      ready.then(init, init);
+    } else {
+      init();
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();

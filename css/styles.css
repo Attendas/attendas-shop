@@ -2444,6 +2444,16 @@ textarea[aria-invalid="true"] {
   font-size: 0.76rem;
 }
 
+.checkout-error {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--pink);
+  background: var(--rose);
+  color: var(--ink);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
 .btn-pay {
   margin-top: 24px;
 }
