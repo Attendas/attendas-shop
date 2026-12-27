@@ -1114,10 +1114,14 @@
 
   function start() {
     var ready = window.catalogReady;
-    if (ready && typeof ready.then === "function") {
-      ready.then(init, init);
-    } else {
+    function go() {
+      PRODUCTS = window.PRODUCTS || PRODUCTS;
       init();
+    }
+    if (ready && typeof ready.then === "function") {
+      ready.then(go, go);
+    } else {
+      go();
     }
   }
 

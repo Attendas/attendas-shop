@@ -420,6 +420,7 @@
     state.slugTouched = !!product;
     if (state.imageObjectUrl) { URL.revokeObjectURL(state.imageObjectUrl); state.imageObjectUrl = null; }
     form.reset();
+    setBusy($("#product-save"), false);
     var message = $("#product-form-message");
     if (message) { message.hidden = true; message.textContent = ""; }
     $("#product-dialog-title").textContent = product ? "Edit product" : "Add product";
@@ -452,6 +453,7 @@
   function closeProductDialog() {
     var dialog = $("#product-dialog");
     if (dialog && dialog.open) dialog.close();
+    setBusy($("#product-save"), false);
     state.editingId = null;
     state.imageFile = null;
     if (state.imageObjectUrl) { URL.revokeObjectURL(state.imageObjectUrl); state.imageObjectUrl = null; }
