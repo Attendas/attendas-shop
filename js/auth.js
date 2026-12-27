@@ -406,6 +406,11 @@
       prefillCheckout();
     });
 
+    document.addEventListener("page:ready", function () {
+      updateAccountUI();
+      prefillCheckout();
+    });
+
     document.addEventListener("input", function (event) {
       var input = event.target;
       if (!input.matches("input")) return;

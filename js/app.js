@@ -1110,6 +1110,7 @@
     if (page === "contact") initContact();
 
     syncCart();
+    document.dispatchEvent(new CustomEvent("page:ready"));
   }
 
   function start() {
